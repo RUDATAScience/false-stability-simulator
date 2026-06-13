@@ -1,54 +1,59 @@
 # The Illusion of Massive Data: Social Desirability Bias Simulator
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+This repository contains a Python script that mathematically proves the epistemic crisis of big data—namely, **"False Stability"** and **"The Violence of Absolute Numbers"**—through Monte Carlo simulations scaling up to one billion individuals ($N=10^9$).
 
-本リポジトリは、最大10億人（$N=10^9$）規模のモンテカルロ・シミュレーションを通じて、ビッグデータが抱える認識論的危機、すなわち**「偽の安定（False Stability）」**と**「絶対数の暴力（The Violence of Absolute Numbers）」**を数理的に証明するPythonスクリプトです。
+It quantifies how the fundamental premise of modern data science—"a larger sample size brings us closer to the truth (Law of Large Numbers)"—collapses the moment "Social Desirability Bias" (conformity/*sontaku*: $v_2$) intervenes in the data generation process, demonstrating the necessity of "Informational Health Checkups."
 
-現代のデータサイエンスが依拠する「サンプルサイズが大きければ真実に近づく（大数の法則）」という前提が、データ生成プロセスに「社会的望ましさバイアス（忖度：$v_2$）」が介在した瞬間にいかに崩壊するかを定量化し、「情報の健康診断」の必然性を提示します。
+## 📌 Background
 
-## 📌 背景と問題意識 (Background)
+In our data-driven society, we tend to believe that the "precise averages" derived from massive datasets represent objective truth. However, when peer pressure or social desirability bias influences respondents' decision-making, massive data no longer reflects the truth; instead, it morphs into **a laundering mechanism that transforms a "distorted consensus" into mathematical truth**.
 
-データ駆動型社会において、私たちは巨大なデータが示す「精密な平均値」を客観的真実だと信じています。しかし、回答者の意思決定に同調圧力や忖度が作用している場合、巨大なデータは真実を映し出すのではなく、むしろ**「歪んだ合意」を数学的な真理へとロンダリングする装置**へと変質します。
+The scripts in this project prove the following fatal paradoxes:
 
-本プロジェクトのスクリプトは、以下の致命的なパラドックスを証明します。
-1. **偽の安定への収束**: $N$ の極大化は標準誤差を消失させるが、その収束先は真実ではなく「バイアスに汚染された平均値」である。
-2. **絶対数の暴力**: 割合（パーセンテージ）への統計的還元は、10億人中の5%、すなわち「5,000万人の悲鳴」を単なるノイズとして構造的に不可視化する。
+1. **Convergence to False Stability**: Maximizing $N$ eliminates the standard error, but it converges onto a "bias-contaminated average" rather than the truth.
+2. **The Violence of Absolute Numbers**: The statistical reduction of data into percentages structurally renders a 5% minority out of 1 billion people—effectively the "screams of 50 million individuals"—invisible as mere noise.
 
-## 🧮 数理モデル (Mathematical Model)
+## 🧮 Mathematical Model
 
-個人の最終的な効用 $U$ を、内発的な「本音の効用」と外発的な「忖度の効用」の線形結合として定義し、Softmax関数を通じて選択確率を算出します。
+An individual's final utility $U$ is defined as a linear combination of their intrinsic "true utility" and their extrinsic "social desirability utility," and the choice probability is calculated via the Softmax function.
 
 $$U_{total} = (1 - v_2)U_{true} + v_2U_{target}$$
 
-* $v_2$: 社会的望ましさ（忖度）の重み。0で完全な本音、1で完全な社会的同調。
-* $\beta$: 逆温度係数（確信度）。Softmax関数の鋭敏さを制御。
-* 演算手法: 個別エージェントではなく、多項分布（Multinomial Distribution）に基づく $O(1)$ サンプリングを採用することで、一般的な計算環境でのギガスケール演算を実現しています。
+* $v_2$: The weight of social desirability (conformity). 0 represents complete honesty, and 1 represents complete social conformity.
+* $\beta$: Inverse temperature coefficient (certainty). Controls the sensitivity/sharpness of the Softmax function.
+* Computational Approach: Instead of simulating individual agents, it employs $O(1)$ sampling based on the Multinomial Distribution, enabling giga-scale calculations in standard computing environments.
 
-## 📊 出力される分析結果 (Outputs)
+## 📊 Outputs
 
-スクリプトを実行すると `massive_scale_results` ディレクトリが作成され、以下の高解像度グラフ（PNG）と生データ（CSV）が生成されます。
+Executing the script creates a `massive_scale_results` directory containing the following high-resolution graphs (PNGs) and raw data (CSVs):
 
 * **Fig 1: Convergence to False Stability (Violin Plot)**
-  * $N=10^3$ から $10^9$ への拡大に伴い、分布のゆらぎが消滅し、真実から乖離した「偽の合意点」へと極めて高い精度で収束していくプロセスを可視化。
+* Visualizes the process where, as $N$ expands from $10^3$ to $10^9$, distributional fluctuations disappear, converging with extreme precision onto a "false consensus" completely detached from the truth.
+
+
 * **Fig 2: The Violence of Absolute Numbers (Log-Log Plot)**
-  * $N=10^9$ において、アノマリー（外れ値）として処理されがちな「評価1（警告シグナル）」の背後に、いかに巨大な絶対数（数千万人規模）のSOSが隠蔽されているかを示すグラフ。
+* A graph illustrating how an enormous absolute number of SOS signals (tens of millions) is hidden behind "Rating 1 (warning signal)," which is often dismissed as a mere anomaly or outlier when $N=10^9$.
 
-## 🚀 実行方法 (Usage)
 
-本コードは **Google Colaboratory** での実行に最適化されています。
 
-1. `massive_scale_sim.py`（または Jupyter Notebook形式 `.ipynb`）を Google Colab にアップロードします。
-2. 全てのセルを実行します。
-3. 計算完了後、グラフとCSVを格納した `massive_scale_simulation_archive.zip` が自動的にダウンロードされます。
+## 🚀 Usage
 
-### ローカル環境での実行に関する注意
-ローカルのPython環境（VSCode, JupyterLab等）で実行する場合は、Colab固有のモジュールを無効化してください。
-スクリプト先頭の `from google.colab import files` および、末尾の `files.download(...)` の行をコメントアウトすることで、カレントディレクトリにZIPファイルが生成されます。
+This code is optimized to run on **Google Colaboratory**.
+
+1. Upload `massive_scale_sim.py` (or the Jupyter Notebook `.ipynb` file) to Google Colab.
+2. Run all cells.
+3. Once calculations are complete, a `massive_scale_simulation_archive.zip` file containing the graphs and CSVs will automatically download.
+
+### Note on Local Execution
+
+When running in a local Python environment (e.g., VSCode, JupyterLab), please disable the Colab-specific modules.
+By commenting out `from google.colab import files` at the top of the script and `files.download(...)` at the bottom, the ZIP file will be generated in your current working directory.
 
 ```bash
-# 依存ライブラリのインストール
+# Install dependencies
 pip install -r requirements.txt
 
-# スクリプトの実行
+# Run the script
 python massive_scale_sim.py
+
+```
